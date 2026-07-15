@@ -1,0 +1,43 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.mainContainer {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  min-width: 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  cursor: pointer;
+  z-index: 15;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.toggleBtn:hover {
+  background: var(--hover-bg);
+  color: var(--text-main);
+}
+
+.toggleLeft {
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.toggleRight {
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+}

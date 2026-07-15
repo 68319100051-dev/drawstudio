@@ -1,0 +1,198 @@
+.toolbar {
+  width: var(--toolbar-width);
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 16px;
+  gap: 2px;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+  /* Removed overflow to prevent clipping flyout menus */
+}
+
+.divider {
+  width: 32px;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 6px 0;
+  border-radius: 1px;
+}
+
+.btnWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.toolBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.toolBtn:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-main);
+  transform: scale(1.08);
+}
+
+.toolBtn:active {
+  transform: scale(0.95);
+}
+
+.toolBtn.active {
+  background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(139,92,246,0.12));
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+/* ── Tooltip ─────────────────────────────────────────── */
+.tooltip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-md);
+  animation: tooltipFadeIn 0.15s ease;
+}
+
+@keyframes tooltipFadeIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(-4px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: var(--border-color);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  right: calc(100% - 1px);
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: var(--bg-app);
+}
+
+.tooltipKey {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ── Dropdown Indicator ──────────────────────────────────────── */
+.dropdownIndicator {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid var(--text-muted);
+  transform: rotate(135deg);
+}
+
+.toolBtn.active .dropdownIndicator {
+  border-bottom-color: var(--color-primary);
+}
+
+/* ── Flyout Menu ─────────────────────────────────────────────── */
+.flyoutMenu {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 0;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+  min-width: 170px;
+  max-height: 400px;
+  overflow-y: auto;
+  animation: flyoutFadeIn 0.15s ease;
+}
+
+@keyframes flyoutFadeIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.flyoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.flyoutBtn:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-main);
+}
+
+.flyoutBtn.flyoutActive {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: var(--color-primary);
+}
+
+.flyoutBtn span {
+  flex: 1;
+}
+
+.flyoutBtn kbd {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}

@@ -1,0 +1,46 @@
+.menu {
+  position: fixed;
+  z-index: 10000;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 4px;
+  min-width: 170px;
+  backdrop-filter: blur(8px);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  text-align: left;
+}
+
+.item:hover {
+  background: var(--hover-bg);
+  color: var(--color-primary);
+}
+
+.item svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.item:hover svg {
+  color: var(--color-primary);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 6px;
+}

@@ -1,0 +1,132 @@
+.minimap {
+  position: absolute;
+  bottom: 60px;
+  left: 16px;
+  width: 160px;
+  height: 100px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  cursor: grab;
+  transition: opacity 0.2s;
+}
+
+.minimap:hover {
+  opacity: 0.95;
+}
+
+.minimap:active {
+  cursor: grabbing;
+}
+
+.minimapCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.viewportIndicator {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: rgba(99, 102, 241, 0.1);
+  pointer-events: none;
+}
+
+.ruler {
+  position: absolute;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  z-index: 50;
+}
+
+.rulerHorizontal {
+  top: 0;
+  left: 32px;
+  right: 0;
+  height: 24px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+.rulerVertical {
+  top: 24px;
+  left: 0;
+  bottom: 0;
+  width: 32px;
+  border-left: none;
+  border-top: none;
+  border-bottom: none;
+}
+
+.rulerCorner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-left: none;
+  z-index: 51;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.minimapToggle {
+  position: absolute;
+  bottom: 160px;
+  left: 16px;
+  width: 32px;
+  height: 32px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  color: var(--text-main);
+  transition: background 0.2s, color 0.2s;
+}
+
+.minimapToggle:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.minimapToggle.active {
+  background: var(--accent);
+  color: white;
+}
+
+.rulerToggle {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 52;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.rulerToggle:hover {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+}
